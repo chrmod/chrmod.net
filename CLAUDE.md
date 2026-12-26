@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 No lint, no tests, no TypeScript. Plain JS modules + `.astro`.
 
-Node is pinned via `.mise.toml` (`node = "latest"`).
+Node is pinned to an exact version in `.mise.toml`; bump it with `mise use --pin node@<version>`.
 
 ## Architecture
 
