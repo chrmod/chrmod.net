@@ -14,7 +14,7 @@ Node is pinned via `.mise.toml` (`node = "latest"`).
 
 ## Architecture
 
-Astro 6 static site, Cloudflare Pages auto-deploys on push to `main`. README has the deploy setup.
+Astro 7 static site, Cloudflare Pages auto-deploys on push to `main`. README has the deploy setup.
 
 - **Content collection** is defined in `src/content.config.js` with a Zod schema. Posts live as Markdown at `src/content/posts/<slug>.md` and are rendered by `src/pages/archive/[...slug].astro` at `/archive/<slug>/` (this is the canonical URL — not `/posts/`).
 - **Homepage** (`src/pages/index.astro`) lists posts sorted newest-first. Drafts (`draft: true`) appear only in dev (`import.meta.env.DEV`) — production filters them out via `getCollection("posts", ({ data }) => !data.draft)`. The post route's `getStaticPaths` does the same, so drafts don't generate a page in `dist/`.

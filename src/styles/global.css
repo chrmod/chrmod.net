@@ -79,8 +79,8 @@ html, body {
   gap: 16px;
   padding: 10px var(--gutter);
   background: color-mix(in oklab, var(--paper) 78%, transparent);
-  backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: 12px;
@@ -490,8 +490,8 @@ hr.rule {
   position: fixed;
   inset: 0;
   background: color-mix(in oklab, var(--ink) 30%, transparent);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   display: none;
   align-items: flex-start;
   justify-content: center;
