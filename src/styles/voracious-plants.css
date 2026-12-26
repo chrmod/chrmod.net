@@ -1,0 +1,311 @@
+/* Voracious Plants: the game's own pages. The colours are sampled from the game. */
+
+:root {
+  --night: #111122;
+  --bar: #113322;
+  --panel: #224433;
+  --edge: #335544;
+  --cream: #eeeedd;
+  --cream-dim: #b6c0af;
+  --brown: #774422;
+  --road: #bb9966;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gutter: clamp(16px, 4vw, 32px);
+  --shot: 1280px;
+  --frame: 2px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bar);
+  color: var(--cream);
+  font: 18px/1.55 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--road);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.page {
+  max-width: calc(var(--shot) + 2 * var(--frame) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.page.narrow {
+  max-width: calc(42em + 2 * var(--gutter));
+}
+
+.icon {
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px var(--night), 0 0 0 4px var(--edge);
+}
+
+/* -------- the game's page -------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px 18px;
+  padding: 36px 4px 28px;
+}
+.intro .icon {
+  width: 64px;
+  height: 64px;
+}
+.intro h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.pitch {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 36em;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.4;
+  color: var(--cream-dim);
+}
+
+.shot {
+  margin: 0;
+  container-type: inline-size;
+}
+.shot img {
+  width: 100%;
+  border: var(--frame) solid var(--edge);
+  background: var(--panel);
+  box-shadow: 0 0 0 2px var(--night);
+}
+.shot figcaption {
+  margin-top: 10px;
+  font: 13px/1.4 var(--mono);
+  color: var(--cream-dim);
+}
+
+/* The screenshots are 1280 pixels wide. They are pixelated only where they are
+   drawn with more device pixels than that: drawn with fewer, smoothing keeps
+   the dither and the lettering even, and nearest-neighbour would drop rows. */
+@media (min-resolution: 1.25dppx) {
+  @container (min-width: 1028px) {
+    .shot img { image-rendering: pixelated; }
+  }
+}
+@media (min-resolution: 1.5dppx) {
+  @container (min-width: 858px) {
+    .shot img { image-rendering: pixelated; }
+  }
+}
+@media (min-resolution: 2dppx) {
+  @container (min-width: 644px) {
+    .shot img { image-rendering: pixelated; }
+  }
+}
+@media (min-resolution: 3dppx) {
+  @container (min-width: 431px) {
+    .shot img { image-rendering: pixelated; }
+  }
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  margin: 36px 0;
+  padding: 0;
+  list-style: none;
+}
+.points li {
+  padding: 14px 16px 16px;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  font-size: 16px;
+  color: var(--cream-dim);
+}
+.points strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.shots {
+  display: grid;
+  gap: 28px 16px;
+}
+
+.info {
+  display: grid;
+  gap: 36px 16px;
+  margin: 52px 0 0;
+}
+.info h2 {
+  margin: 0 0 10px;
+  font: 600 13px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--road);
+}
+.info p {
+  margin: 0 0 12px;
+  max-width: 34em;
+}
+
+.platforms {
+  max-width: 26em;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.platforms li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 2px solid var(--edge);
+  font-weight: 600;
+}
+.status {
+  padding: 3px 8px;
+  background: var(--brown);
+  font: 12px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* -------- the privacy page -------- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 4px 0;
+  font-weight: 600;
+}
+.back .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.policy h1 {
+  margin: 28px 0 6px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.policy .dated {
+  margin: 0 0 28px;
+  font: 13px/1.4 var(--mono);
+  color: var(--cream-dim);
+}
+.policy h2 {
+  margin: 36px 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.policy p,
+.policy ul {
+  margin: 0 0 14px;
+}
+.policy ul {
+  padding-left: 1.2em;
+}
+.policy li {
+  margin: 4px 0;
+}
+.policy li::marker {
+  color: var(--road);
+}
+
+/* -------- foot -------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 56px;
+  padding: 20px 0 44px;
+  border-top: 2px solid var(--edge);
+  font-size: 15px;
+  color: var(--cream-dim);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.foot p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 700px) {
+  .intro {
+    column-gap: 26px;
+    row-gap: 8px;
+    padding: 56px 4px 36px;
+  }
+  .intro .icon {
+    grid-row: span 2;
+    width: 96px;
+    height: 96px;
+  }
+  .intro h1 {
+    align-self: end;
+  }
+  .pitch {
+    grid-column: 2;
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .shots,
+  .info {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .points {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,93 @@
+---
+import Layout from "../../../layouts/VoraciousPlants.astro";
+import GameEmail from "../../../components/GameEmail.astro";
+import { name, assets, gamePath } from "../../../lib/voraciousPlants";
+
+const updated = "2026-12-26";
+const updatedText = new Date(updated).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<Layout
+  title={`Privacy policy: ${name}`}
+  description={`What happens to personal data around the game ${name}. It has no account, ads, analytics or in-app purchases.`}
+  narrow
+>
+  <a class="back" href={gamePath}>
+    <img class="icon" src={`${assets}/icon.png`} width="32" height="32" alt="" />
+    {name}
+  </a>
+
+  <main class="policy">
+    <h1>Privacy policy</h1>
+    <p class="dated">
+      Last updated <time datetime={updated}>{updatedText}</time>
+    </p>
+
+    <h2>Who is responsible</h2>
+    <p>
+      Krzysztof Modras (chrmod) is the developer and publisher of {name}, and
+      the controller of the personal data described here. Write to <GameEmail />.
+    </p>
+
+    <h2>The game</h2>
+    <p>
+      The game has no account, no ads, no analytics and no in-app purchases. It
+      sends me nothing.
+    </p>
+    <p>
+      Your progress and settings are saved in one file on your device. It holds
+      what you have won and earned in the game, the plants you picked, and how
+      you set the sound and the window. Nothing in it says who you are.
+    </p>
+
+    <h2>Apple and Valve</h2>
+    <p>
+      If you get the game from Apple's App Store or TestFlight, or from Valve's
+      Steam, they process your data under their own policies:
+      the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> and
+      the <a href="https://store.steampowered.com/privacy_agreement/">Steam Privacy Policy</a>.
+    </p>
+    <p>
+      Apple may pass on to me crash reports and TestFlight feedback that you
+      choose to share. I use them to fix the game.
+    </p>
+
+    <h2>Email</h2>
+    <p>
+      If you write to <GameEmail />, I use your address and your message only
+      to answer you. The mailbox is hosted by Migadu (Migadu-Mail GmbH,
+      Switzerland). I delete the conversation 12 months after its last message.
+    </p>
+
+    <h2>This website</h2>
+    <p>
+      This website is hosted by Cloudflare (Cloudflare, Inc., United States),
+      which processes visitors' IP addresses to deliver it. Cloudflare is
+      certified under the EU–US Data Privacy Framework.
+    </p>
+
+    <h2>Legal basis</h2>
+    <p>
+      Under the GDPR, the basis for all of the above is my legitimate interest
+      (Article 6(1)(f)) in answering people who write to me, fixing faults in
+      the game and running a website.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>Under the GDPR you can ask me:</p>
+    <ul>
+      <li>for a copy of the personal data I hold about you,</li>
+      <li>to correct it or to delete it,</li>
+      <li>to restrict its use, or to stop using it, which is the right to object.</li>
+    </ul>
+    <p>
+      Write to <GameEmail />. You can also complain to a data protection
+      authority. The Polish one is the Personal Data Protection
+      Office, <a href="https://uodo.gov.pl/">UODO</a>. You may go to the
+      authority of the country you live in instead.
+    </p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date at the top changes with it.</p>
+  </main>
+</Layout>

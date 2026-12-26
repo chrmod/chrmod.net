@@ -1,0 +1,118 @@
+---
+import Layout from "../../../layouts/VoraciousPlants.astro";
+import GameEmail from "../../../components/GameEmail.astro";
+import { name, assets, heroShot } from "../../../lib/voraciousPlants";
+
+// STORE LINKS GO HERE. Give a platform its listing's `url` and its name becomes
+// a link to it. `status` is the label beside the name; change it on release.
+const platforms = [
+  { name: "iPhone", status: "coming", url: "" },
+  { name: "iPad", status: "coming", url: "" },
+  { name: "Mac", status: "coming", url: "" },
+  { name: "Steam", status: "coming", url: "" },
+];
+
+const points = [
+  {
+    title: "Pests are after your greenhouse.",
+    text: "Aphids, ants, voles, beetles, snails and goats come down the road, wave after wave.",
+  },
+  {
+    title: "The towers are plants, and you grow them.",
+    text: "Strong pests carry seeds. Bring a seed in, sow it, wait a few waves, then plant what has grown.",
+  },
+  {
+    title: "Three levels, ten kinds of plant.",
+    text: "A level has ten waves, and four kinds of plant go to it.",
+  },
+  {
+    title: "Nobody is hurt.",
+    text: "A pest that has had enough rolls over, sees stars and leaves in a puff of smoke.",
+  },
+];
+
+const moreShots = [
+  {
+    src: `${assets}/greenhouse.png`,
+    alt: "Inside the greenhouse. Four pots stand on a bench: a pitcher, a lion's maw and a snapdragon are growing, each with one more wave to go, and the fourth pot is empty. Below them are the seeds and what they cost in stones and soil.",
+    caption: "In the greenhouse",
+  },
+  {
+    src: `${assets}/windfall-orchard.png`,
+    alt: "Windfall Orchard. A winding road from each side of the field ends at a large greenhouse in the middle, among apple trees. Plants stand at the bends of both roads.",
+    caption: "The last wave at Windfall Orchard",
+  },
+];
+---
+
+<Layout
+  title={`${name}: a pixel-art tower defence`}
+  description="A pixel-art tower defence whose towers are plants you grow yourself. Planned for iPhone, iPad, Mac and Steam."
+>
+  <main>
+    <header class="intro">
+      <img
+        class="icon"
+        src={`${assets}/icon.png`}
+        width="96"
+        height="96"
+        alt="The game's icon: a pink snapdragon with its mouth open."
+      />
+      <h1>{name}</h1>
+      <p class="pitch">A pixel-art tower defence whose towers are plants you grow yourself.</p>
+    </header>
+
+    <figure class="shot">
+      <img
+        src={heroShot.src}
+        width={heroShot.width}
+        height={heroShot.height}
+        alt={heroShot.alt}
+        fetchpriority="high"
+      />
+      <figcaption>{heroShot.caption}</figcaption>
+    </figure>
+
+    <ul class="points">
+      {points.map((point) => (
+        <li>
+          <strong>{point.title}</strong>
+          {point.text}
+        </li>
+      ))}
+    </ul>
+
+    <div class="shots">
+      {moreShots.map((shot) => (
+        <figure class="shot">
+          <img src={shot.src} width="1280" height="720" alt={shot.alt} loading="lazy" decoding="async" />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="info">
+      <section id="platforms">
+        <h2>Platforms</h2>
+        <ul class="platforms">
+          {platforms.map((platform) => (
+            <li>
+              {platform.url ? <a href={platform.url}>{platform.name}</a> : <span>{platform.name}</span>}
+              <span class="status">{platform.status}</span>
+            </li>
+          ))}
+        </ul>
+        <p>In development. There is no release date or price yet.</p>
+      </section>
+
+      <section id="support">
+        <h2>Support</h2>
+        <p>
+          Something does not work, or you have a question? Write to <GameEmail />.
+          It helps to say which device you play on.
+        </p>
+        <p>The developer and publisher is chrmod.</p>
+      </section>
+    </div>
+  </main>
+</Layout>

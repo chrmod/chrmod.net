@@ -1,0 +1,8 @@
+---
+import { email } from "../lib/voraciousPlants";
+
+// Cloudflare's email obfuscation would otherwise swap the address for a link
+// that only works with a script it injects. The comment markers opt this out.
+---
+
+<!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off-->
