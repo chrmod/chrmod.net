@@ -132,6 +132,7 @@ html, body {
 .ascii {
   font-family: var(--mono);
   white-space: pre;
+  overflow: hidden;
   color: var(--ink-3);
   line-height: 1.2;
   letter-spacing: 0;
@@ -173,8 +174,17 @@ hr.rule {
   margin: 0 0 14px;
   max-width: 56ch;
 }
+.masthead .bio a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.masthead .bio a:hover { color: var(--green); }
 .masthead .links {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   font-family: var(--mono);
   font-size: 12px;
@@ -187,6 +197,28 @@ hr.rule {
   padding-bottom: 1px;
 }
 .masthead .links a:hover { color: var(--green); border-color: var(--green); }
+
+/* -------- section heads -------- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4ch;
+  margin: 24px 0 0;
+  padding: 9px 16px;
+  border: 1.5px solid var(--ink-3);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-3);
+  /* clears the sticky top bar when jumped to by anchor */
+  scroll-margin-top: 64px;
+}
+.section-head .name { text-transform: uppercase; }
+.section-head span + span::before {
+  content: "·";
+  margin-right: 1.4ch;
+}
 
 /* -------- post list -------- */
 .postlist { margin: 8px 0 80px; padding: 0; list-style: none; }
@@ -238,6 +270,14 @@ hr.rule {
 }
 .postlist .tag {
   color: var(--green);
+}
+
+.gamelist .icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-top: 4px;
+  image-rendering: pixelated;
 }
 
 /* -------- footer -------- */
@@ -542,5 +582,7 @@ hr.rule {
   body { font-size: 17px; }
   .postlist li { grid-template-columns: 1fr; gap: 4px; }
   .postlist .date { padding-top: 0; }
+  .gamelist li { grid-template-columns: 64px 1fr; gap: 14px; }
+  .section-head { font-size: 13px; padding: 8px 12px; }
   .topbar nav .kbd { display: none; }
 }

@@ -1,7 +1,7 @@
 ---
 import Layout from "../../../layouts/VoraciousPlants.astro";
 import GameEmail from "../../../components/GameEmail.astro";
-import { name, assets, heroShot } from "../../../lib/voraciousPlants";
+import { name, pitch, assets, heroShot } from "../../../lib/voraciousPlants";
 
 // STORE LINKS GO HERE. Give a platform its listing's `url` and its name becomes
 // a link to it. `status` is the label beside the name; change it on release.
@@ -47,7 +47,7 @@ const moreShots = [
 
 <Layout
   title={`${name}: a pixel-art tower defence`}
-  description="A pixel-art tower defence whose towers are plants you grow yourself. Planned for iPhone, iPad, Mac and Steam."
+  description={`${pitch} Planned for iPhone, iPad, Mac and Steam.`}
 >
   <main>
     <header class="intro">
@@ -59,7 +59,7 @@ const moreShots = [
         alt="The game's icon: a pink snapdragon with its mouth open."
       />
       <h1>{name}</h1>
-      <p class="pitch">A pixel-art tower defence whose towers are plants you grow yourself.</p>
+      <p class="pitch">{pitch}</p>
     </header>
 
     <figure class="shot">

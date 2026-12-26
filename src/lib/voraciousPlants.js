@@ -1,4 +1,5 @@
 export const name = "Voracious Plants";
+export const pitch = "A pixel-art tower defence whose towers are plants you grow yourself.";
 export const email = "games@chrmod.net";
 export const gamePath = "/games/voracious-plants/";
 export const privacyPath = "/games/voracious-plants/privacy/";

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { formatDateDots } from "../lib/format";
+import * as voraciousPlants from "../lib/voraciousPlants";
 
 const all = await getCollection("posts");
 const byDateDesc = (a, b) => b.data.date.getTime() - a.data.date.getTime();
@@ -10,6 +11,20 @@ const drafts = all.filter((p) => p.data.draft).sort(byDateDesc);
 const total = posts.length + (import.meta.env.DEV ? drafts.length : 0);
 
 const latest = posts[0];
+
+const games = [
+  {
+    name: voraciousPlants.name,
+    href: voraciousPlants.gamePath,
+    icon: `${voraciousPlants.assets}/icon.png`,
+    pitch: voraciousPlants.pitch,
+    tags: ["tower defence", "pixel art"],
+    platforms: "iPhone, iPad, Mac and Steam",
+    status: "in development",
+  },
+];
+
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const paletteItems = [
   ...(latest
@@ -22,6 +37,7 @@ const paletteItems = [
         },
       ]
     : []),
+  ...games.map((g) => ({ sigil: "◆", label: `Game: ${g.name}`, href: g.href })),
   { sigil: "⌂", label: "Home", href: "/", hint: "g h" },
   { sigil: "⎙", label: "GitHub @chrmod", href: "https://github.com/chrmod" },
   { sigil: "✉", label: "Email", href: "mailto:hi@chrmod.net" },
@@ -29,16 +45,12 @@ const paletteItems = [
   { sigil: "?", label: "Show keyboard shortcuts", action: "help", hint: "?" },
 ];
 
-const archiveHeader = `┌────────────────────────────────────────────────────────────────────┐
-│ ARCHIVE  ·  ${String(total).padStart(1, " ")} entries  ·  newest first                             │
-└────────────────────────────────────────────────────────────────────┘`;
-
-const archiveFooter = "┄".repeat(68);
+const footerRule = "┄".repeat(68);
 ---
 
 <Base
   title="chrmod — notes on the open web"
-  description="chrmod — notes on browsers, the open web platform, and the long road between them."
+  description="chrmod — notes on browsers, the open web platform, and the long road between them. Plus the games I develop."
   paletteItems={paletteItems}
 >
   <main class="wrap" data-screen-label="Home">
@@ -50,50 +62,91 @@ const archiveFooter = "┄".repeat(68);
         previously building browsers at <a href="https://cliqz.com">Cliqz</a>.
         Here I write about what survives — and what should.
       </p>
+      <p class="bio">
+        I also develop games. <a href={voraciousPlants.gamePath}>{voraciousPlants.name}</a>,
+        a pixel-art tower defence, is in development.
+      </p>
       <div class="links">
         <a href="https://github.com/chrmod" target="_blank" rel="noopener">github.com/chrmod</a>
         <a href="/feed.xml">rss</a>
         <a href="mailto:hi@chrmod.net">email</a>
-        <a href="/games/">games</a>
+        <a href="#games">games</a>
       </div>
     </section>
 
-    <pre class="ascii" aria-hidden="true">{archiveHeader}</pre>
+    <section>
+      <h2 class="section-head" id="archive">
+        <span class="name">Archive</span>
+        <span>{count(total, "entry", "entries")}</span>
+        <span>newest first</span>
+      </h2>
 
-    <ol class="postlist" id="archive">
-      {posts.map((p) => (
-        <li>
-          <span class="date">{formatDateDots(p.data.date)}</span>
-          <div>
-            <h2 class="title">
-              <a href={`/archive/${p.id}/`}>{p.data.title}</a>
-            </h2>
-            <p class="excerpt">{p.data.excerpt}</p>
-            <div class="meta">
-              {p.data.tags.map((t, i) => (
-                <>
-                  {i > 0 && <span> · </span>}
-                  <span class="tag">{t}</span>
-                </>
-              ))}
-              {p.data.readTime && <span> · {p.data.readTime}</span>}
+      <ol class="postlist">
+        {posts.map((p) => (
+          <li>
+            <span class="date">{formatDateDots(p.data.date)}</span>
+            <div>
+              <h3 class="title">
+                <a href={`/archive/${p.id}/`}>{p.data.title}</a>
+              </h3>
+              <p class="excerpt">{p.data.excerpt}</p>
+              <div class="meta">
+                {p.data.tags.map((t, i) => (
+                  <>
+                    {i > 0 && <span> · </span>}
+                    <span class="tag">{t}</span>
+                  </>
+                ))}
+                {p.data.readTime && <span> · {p.data.readTime}</span>}
+              </div>
             </div>
-          </div>
-        </li>
-      ))}
-      {import.meta.env.DEV && drafts.map((p) => (
-        <li>
-          <span class="date">— · — · —</span>
-          <div>
-            <h2 class="title" style="color:var(--ink-3)">{p.data.title}</h2>
-            <p class="excerpt" style="color:var(--ink-3)">{p.data.excerpt}</p>
-            <div class="meta">draft</div>
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+        {import.meta.env.DEV && drafts.map((p) => (
+          <li>
+            <span class="date">— · — · —</span>
+            <div>
+              <h3 class="title" style="color:var(--ink-3)">{p.data.title}</h3>
+              <p class="excerpt" style="color:var(--ink-3)">{p.data.excerpt}</p>
+              <div class="meta">draft</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-    <pre class="ascii" aria-hidden="true">{archiveFooter}</pre>
+    <section>
+      <h2 class="section-head" id="games">
+        <span class="name">Games</span>
+        <span>{count(games.length, "title", "titles")}</span>
+      </h2>
+
+      <ul class="postlist gamelist">
+        {games.map((g) => (
+          <li>
+            <img class="icon" src={g.icon} width="64" height="64" alt="" />
+            <div>
+              <h3 class="title">
+                <a href={g.href}>{g.name}</a>
+              </h3>
+              <p class="excerpt">{g.pitch}</p>
+              <div class="meta">
+                {g.tags.map((t, i) => (
+                  <>
+                    {i > 0 && <span> · </span>}
+                    <span class="tag">{t}</span>
+                  </>
+                ))}
+                <span> · for {g.platforms}</span>
+                <span> · {g.status}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <pre class="ascii" aria-hidden="true">{footerRule}</pre>
 
     <footer class="foot">
       <div class="row">
