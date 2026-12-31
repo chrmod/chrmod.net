@@ -1,6 +1,6 @@
 ---
-import "../styles/voracious-plants.css";
-import { name, assets, gamePath, privacyPath, heroShot } from "../lib/voraciousPlants";
+import "../styles/toad-has-a-plan.css";
+import { name, assets, gamePath, privacyPath, heroShot } from "../lib/toadHasAPlan";
 
 const { title, description, narrow = false } = Astro.props;
 
@@ -34,7 +34,7 @@ const image = new URL(heroShot.src, Astro.site);
     <div class:list={["page", { narrow }]}>
       <slot />
       <footer class="foot">
-        <nav aria-label="Voracious Plants">
+        <nav aria-label="Toad has a plan">
           <a href={gamePath}>{name}</a>
           <a href={`${gamePath}#support`}>Support</a>
           <a href={privacyPath}>Privacy</a>

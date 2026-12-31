@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { formatDateDots } from "../lib/format";
-import * as voraciousPlants from "../lib/voraciousPlants";
+import * as toadHasAPlan from "../lib/toadHasAPlan";
 
 const all = await getCollection("posts");
 const byDateDesc = (a, b) => b.data.date.getTime() - a.data.date.getTime();
@@ -14,10 +14,10 @@ const latest = posts[0];
 
 const games = [
   {
-    name: voraciousPlants.name,
-    href: voraciousPlants.gamePath,
-    icon: `${voraciousPlants.assets}/icon.png`,
-    pitch: voraciousPlants.pitch,
+    name: toadHasAPlan.name,
+    href: toadHasAPlan.gamePath,
+    icon: `${toadHasAPlan.assets}/icon.png`,
+    pitch: toadHasAPlan.pitch,
     tags: ["tower defence", "pixel art"],
     platforms: "iPhone, iPad, Mac and Steam",
     status: "in development",
@@ -63,7 +63,7 @@ const footerRule = "┄".repeat(68);
         Here I write about what survives — and what should.
       </p>
       <p class="bio">
-        I also develop games. <a href={voraciousPlants.gamePath}>{voraciousPlants.name}</a>,
+        I also develop games. <a href={toadHasAPlan.gamePath}>{toadHasAPlan.name}</a>,
         a pixel-art tower defence, is in development.
       </p>
       <div class="links">
