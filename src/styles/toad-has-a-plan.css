@@ -97,6 +97,13 @@ img {
   line-height: 1.4;
   color: var(--cream-dim);
 }
+.pitch p {
+  margin: 0;
+}
+.pitch .story {
+  margin-bottom: 6px;
+  color: var(--cream);
+}
 
 .shot {
   margin: 0;
@@ -141,7 +148,7 @@ img {
 .points {
   display: grid;
   gap: 12px;
-  margin: 36px 0;
+  margin: 44px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -160,9 +167,21 @@ img {
   color: var(--cream);
 }
 
-.shots {
+.features {
   display: grid;
-  gap: 28px 16px;
+  gap: 36px 16px;
+  margin-top: 44px;
+}
+.feature h2 {
+  margin: 14px 0 4px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.feature p {
+  margin: 0;
+  max-width: 36em;
+  font-size: 16px;
+  color: var(--cream-dim);
 }
 
 .info {
@@ -298,7 +317,7 @@ img {
 }
 
 @media (min-width: 900px) {
-  .shots,
+  .features,
   .info {
     grid-template-columns: 1fr 1fr;
   }
