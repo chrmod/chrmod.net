@@ -1,9 +1,9 @@
-export const name = "Voracious Plants";
+export const name = "Toad has a plan";
 export const pitch = "A pixel-art tower defence whose towers are plants you grow yourself.";
 export const email = "games@chrmod.net";
-export const gamePath = "/games/voracious-plants/";
-export const privacyPath = "/games/voracious-plants/privacy/";
-export const assets = "/voracious-plants";
+export const gamePath = "/games/toad-has-a-plan/";
+export const privacyPath = "/games/toad-has-a-plan/privacy/";
+export const assets = "/toad-has-a-plan";
 
 export const heroShot = {
   src: `${assets}/dewpond-ford.png`,

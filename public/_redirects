@@ -1,2 +1,7 @@
-/games /games/voracious-plants/ 302
-/games/ /games/voracious-plants/ 302
+/games /games/toad-has-a-plan/ 302
+/games/ /games/toad-has-a-plan/ 302
+
+# The game was called Voracious Plants until 31 December 2026.
+/games/voracious-plants /games/toad-has-a-plan/ 301
+/games/voracious-plants/* /games/toad-has-a-plan/:splat 301
+/voracious-plants/* /toad-has-a-plan/:splat 301
