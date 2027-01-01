@@ -272,14 +272,6 @@ hr.rule {
   color: var(--green);
 }
 
-.gamelist .icon {
-  display: block;
-  width: 64px;
-  height: 64px;
-  margin-top: 4px;
-  image-rendering: pixelated;
-}
-
 /* -------- footer -------- */
 .foot {
   padding: 40px 0 60px;
@@ -582,7 +574,6 @@ hr.rule {
   body { font-size: 17px; }
   .postlist li { grid-template-columns: 1fr; gap: 4px; }
   .postlist .date { padding-top: 0; }
-  .gamelist li { grid-template-columns: 64px 1fr; gap: 14px; }
   .section-head { font-size: 13px; padding: 8px 12px; }
   .topbar nav .kbd { display: none; }
 }
