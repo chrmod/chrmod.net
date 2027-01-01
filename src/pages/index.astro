@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { formatDateDots } from "../lib/format";
-import * as toadHasAPlan from "../lib/toadHasAPlan";
 
 const all = await getCollection("posts");
 const byDateDesc = (a, b) => b.data.date.getTime() - a.data.date.getTime();
@@ -11,18 +10,6 @@ const drafts = all.filter((p) => p.data.draft).sort(byDateDesc);
 const total = posts.length + (import.meta.env.DEV ? drafts.length : 0);
 
 const latest = posts[0];
-
-const games = [
-  {
-    name: toadHasAPlan.name,
-    href: toadHasAPlan.gamePath,
-    icon: `${toadHasAPlan.assets}/icon.png`,
-    pitch: toadHasAPlan.pitch,
-    tags: ["tower defence", "pixel art"],
-    platforms: "iPhone, iPad, Mac and Steam",
-    status: "in development",
-  },
-];
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -37,7 +24,6 @@ const paletteItems = [
         },
       ]
     : []),
-  ...games.map((g) => ({ sigil: "◆", label: `Game: ${g.name}`, href: g.href })),
   { sigil: "⌂", label: "Home", href: "/", hint: "g h" },
   { sigil: "⎙", label: "GitHub @chrmod", href: "https://github.com/chrmod" },
   { sigil: "✉", label: "Email", href: "mailto:hi@chrmod.net" },
@@ -50,7 +36,7 @@ const footerRule = "┄".repeat(68);
 
 <Base
   title="chrmod — notes on the open web"
-  description="chrmod — notes on browsers, the open web platform, and the long road between them. Plus the games I develop."
+  description="chrmod — notes on browsers, the open web platform, and the long road between them."
   paletteItems={paletteItems}
 >
   <main class="wrap" data-screen-label="Home">
@@ -62,15 +48,10 @@ const footerRule = "┄".repeat(68);
         previously building browsers at <a href="https://cliqz.com">Cliqz</a>.
         Here I write about what survives — and what should.
       </p>
-      <p class="bio">
-        I also develop games. <a href={toadHasAPlan.gamePath}>{toadHasAPlan.name}</a>,
-        a pixel-art tower defence, is in development.
-      </p>
       <div class="links">
         <a href="https://github.com/chrmod" target="_blank" rel="noopener">github.com/chrmod</a>
         <a href="/feed.xml">rss</a>
         <a href="mailto:hi@chrmod.net">email</a>
-        <a href="#games">games</a>
       </div>
     </section>
 
@@ -113,37 +94,6 @@ const footerRule = "┄".repeat(68);
           </li>
         ))}
       </ol>
-    </section>
-
-    <section>
-      <h2 class="section-head" id="games">
-        <span class="name">Games</span>
-        <span>{count(games.length, "title", "titles")}</span>
-      </h2>
-
-      <ul class="postlist gamelist">
-        {games.map((g) => (
-          <li>
-            <img class="icon" src={g.icon} width="64" height="64" alt="" />
-            <div>
-              <h3 class="title">
-                <a href={g.href}>{g.name}</a>
-              </h3>
-              <p class="excerpt">{g.pitch}</p>
-              <div class="meta">
-                {g.tags.map((t, i) => (
-                  <>
-                    {i > 0 && <span> · </span>}
-                    <span class="tag">{t}</span>
-                  </>
-                ))}
-                <span> · for {g.platforms}</span>
-                <span> · {g.status}</span>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
     </section>
 
     <pre class="ascii" aria-hidden="true">{footerRule}</pre>
